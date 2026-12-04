@@ -379,7 +379,7 @@
           <tr><th>メニュー</th><td id="dMenu"></td></tr>
         </table>
         <div class="notice-box" style="margin-top:16px;">
-          ・前日までに施術部位の自己処理（シェービング）をお願いします。<br />
+          <span id="doneShaving">・前日までに施術部位の自己処理（シェービング）をお願いします。<br /></span>
           ・ご予約の変更・キャンセルは公式LINEまたはお電話（070-6552-9193）でご連絡ください。
         </div>
         <div class="action-row">
@@ -612,6 +612,7 @@
               $("dId").textContent = res.id;
               $("dWhen").textContent = whenLabel();
               $("dMenu").textContent = state.menu;
+              $("doneShaving").style.display = state.menu === "ホワイトニング" ? "none" : "";
               show("stepDone");
             } else if (res && res.reason === "slot_taken") {
               showError(res.message || "この枠は埋まってしまいました。別の時間をお選びください。");
